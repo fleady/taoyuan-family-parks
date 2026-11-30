@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>桃園市 5–10 歲親子公園評比指南</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="bento-hero">
+      <div class="bento-box">
+        <span class="eyebrow">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          桃園市全 13 行政區｜5–10 歲親子放電實戰指南
+        </span>
+        <h1 id="site-title">桃園市 5–10 歲親子公園評比指南</h1>
+        <p>專為大班至國小中年級家長打造：涵蓋桃園全部 13 個行政區，整合實景照片輪轉、最新遊具亮點、避坑提醒與五維度評分圖表，幫你一眼挑出今天最適合出發的公園。</p>
+      </div>
+      <div class="stats-bento">
+        <div class="stat-cell">
+          <div class="stat-label">收錄公園總數</div>
+          <div class="stat-value" id="stat-total">--</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">涵蓋行政區</div>
+          <div class="stat-value" id="stat-districts">--</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">目前符合條件</div>
+          <div class="stat-value" id="stat-filtered">--</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">資料查核日期</div>
+          <div class="stat-value" id="stat-updated">--</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="radar-heading">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="radar-heading">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 19 8.5 16.5 18 7.5 18 5 8.5"/></svg>
+            實景輪轉與五維度評分對比
+          </h2>
+          <p class="panel-sub">點擊照片左右箭頭或圓點可輪轉實景；右側同步呈現五維雷達圖與長條對比（滿分 5 分）。</p>
+        </div>
+        <div class="compare-controls">
+          <label class="select-group">
+            主看公園
+            <select id="primary-select" aria-label="選擇主看公園"></select>
+          </label>
+          <label class="select-group">
+            對比公園（選填）
+            <select id="compare-select" aria-label="選擇對比公園"></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="bento-compare-grid">
+        <div>
+          <div class="carousel-box" id="hero-carousel" data-carousel="hero"></div>
+          <div class="detail-card" id="primary-detail"></div>
+        </div>
+        <div>
+          <div class="radar-wrap">
+            <svg id="radar-svg" viewBox="0 0 400 320" role="img" aria-label="五維度評分雷達圖"></svg>
+            <div class="legend" id="radar-legend"></div>
+          </div>
+          <div class="bars-list" id="bars-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters-panel" aria-label="篩選與排序條件">
+      <div class="persona-tabs" id="persona-tabs" role="tablist" aria-label="親子族群情境"></div>
+
+      <div class="filter-controls">
+        <label class="field">
+          關鍵字搜尋（公園名稱、遊具、地址）
+          <input type="search" id="search-input" placeholder="例如：滑索、沙坑、龍潭、長頸鹿...">
+        </label>
+        <label class="field">
+          行政區（13 區）
+          <select id="district-select">
+            <option value="all">全部 13 個行政區</option>
+          </select>
+        </label>
+        <label class="field">
+          排序方式
+          <select id="sort-select">
+            <option value="total">綜合總分（高到低）</option>
+            <option value="energy">放電指數（高到低）</option>
+            <option value="variety">遊具豐富度（高到低）</option>
+            <option value="shade">遮蔭友善（高到低）</option>
+            <option value="parking">停車便利（高到低）</option>
+          </select>
+        </label>
+        <button type="button" class="btn-secondary" id="reset-btn">重設篩選</button>
+      </div>
+
+      <div class="feature-chips" id="feature-chips" aria-label="遊具設施篩選"></div>
+    </section>
+
+    <main>
+      <div class="cards-grid" id="cards-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <h3>找不到符合目前條件的公園</h3>
+        <p>可能是同時選了太多遊具條件或關鍵字過於嚴格。試試看放寬條件，或一鍵回到全部 13 區清單。</p>
+        <button type="button" class="pill-btn active" id="empty-reset-btn">一鍵重置所有篩選</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>資料來源：桃園市政府工務局、樂桃園 P@rk Go 與 Wikimedia Commons 實景圖庫。出發前若遇天候或季節性戲水設施調整，請以現場公告為準。</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
